@@ -1,0 +1,9 @@
+streamlit
+sqlglot
+faiss-cpu
+sentence-transformers
+scikit-learn
+pypdf
+python-dotenv
+numpy
+pytest

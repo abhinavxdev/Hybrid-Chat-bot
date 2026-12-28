@@ -1,0 +1,32 @@
+AURORACOMMERCE SHIPPING FAQ & DELIVERY SLA GUIDE
+Effective Date: 2026-01-01
+Reference Date: 2026-12-28
+
+Q1: What are the delivery SLA windows by shipping speed?
+A1: Delivery SLAs are counted in business days from order placement:
+    - standard:  5 to 7 business days
+    - express:   2 to 3 business days
+    - overnight: 1 business day (orders placed before 15:00 UTC)
+    - digital:   Instant delivery (same calendar day; ship_weight_g is NULL)
+
+Q2: What are the free shipping thresholds by account tier?
+A2: Standard shipping is free when an order's net value meets or exceeds:
+    - Standard tier: $150.00
+    - Plus tier:     $75.00
+    - Enterprise:    Always free (including express upgrades)
+
+Q3: How are regional shipments handled for NA, EU, and APAC?
+A3: - NA (North America): Ships from Chicago and Reno hubs; no customs fees.
+    - EU (Europe): Ships from Rotterdam hub; VAT collected at checkout.
+    - APAC (Asia-Pacific): Ships from Singapore hub; local import duties may
+      apply for orders over $250.00.
+
+Q4: What compensation applies to late deliveries?
+A4: If a shipment is delivered more than 2 business days past its stated SLA
+    window, the customer may request a refund of the shipping fee or a $15.00
+    courtesy credit (recorded under reason_cd = 'late_delivery').
+
+Q5: Can cancelled orders be un-cancelled or shipped?
+A5: No. Cancelled orders (ord_status = 'cancelled') have NULL delivered_dt and
+    are retained permanently in the database for audit and reconciliation. They
+    must never be deleted from production or analytics tables.
